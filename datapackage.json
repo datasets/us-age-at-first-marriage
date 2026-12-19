@@ -1,0 +1,170 @@
+{
+  "name": "us-age-at-first-marriage",
+  "title": "Median Age at First Marriage in the US since 1890",
+  "description": "Americans now marry for the first time later than ever recorded: at a median age of 30.5 for men and 28.6 for women in 2026, against 22.5 and 20.1 in 1956, the youngest. The Census Bureau's estimated median age at first marriage by sex since 1890, from the decennial census to 1940 and the Current Population Survey since 1947. Updated annually.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.usa.gov/government-works",
+      "title": "Public domain: a work of the US federal government (the Census Bureau states no reuse terms on the table page)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, Historical Marital Status Tables, Table MS-2: Estimated median age at first marriage, by sex, 1890 to the present",
+      "path": "https://www2.census.gov/programs-surveys/demo/tables/families/time-series/marital/ms2.xls"
+    },
+    {
+      "title": "Historical Marital Status Tables",
+      "path": "https://www.census.gov/data/tables/time-series/demo/families/marital.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "median-age-first-marriage",
+      "path": "data/median-age-first-marriage.csv",
+      "title": "Estimated median age at first marriage in the US by sex, 1890-2026",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (census years 1890-1940, every year from 1947)."
+          },
+          {
+            "name": "men",
+            "type": "number",
+            "description": "Men's estimated median age at first marriage, years."
+          },
+          {
+            "name": "women",
+            "type": "number",
+            "description": "Women's estimated median age at first marriage, years."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Decennial census or Current Population Survey (March supplement, later the Annual Social and Economic Supplement)."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "The table's note for the year: revised to the latest census population, the 2014 survey redesign, or a change in the population estimates method."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ages",
+      "title": "Americans marry later than ever: the median first marriage is at 30.5 for men and 28.6 for women",
+      "description": "Estimated median age at first marriage in the US by sex, years, 1890 to 2026 (census years to 1940, annual from 1947; US Census Bureau).",
+      "resources": [
+        "median-age-first-marriage"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "fold": [
+              "men",
+              "women"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.v)",
+            "as": "age"
+          },
+          {
+            "calculate": "datum.k == 'men' ? 'Men' : 'Women'",
+            "as": "Sex"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 1890,
+              "nice": false
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "age",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 18,
+              "nice": false
+            },
+            "axis": {
+              "title": "Median age at first marriage"
+            }
+          },
+          "color": {
+            "field": "Sex",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Men",
+                "Women"
+              ],
+              "range": [
+                "#111827",
+                "#c2410c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Sex"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "age",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Median age"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
