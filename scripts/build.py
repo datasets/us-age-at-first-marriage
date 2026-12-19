@@ -28,17 +28,20 @@ def main():
     rows = {}
     for i in range(head + 1, sheet.nrows):
         label = str(sheet.cell_value(i, 0)).strip()
-        m = re.fullmatch(r"(\d{4})(?:\.0)?\s*(Census|[rst])?", label)
+        m = re.fullmatch(r"(\d{4})(?:\.0)?\s*(Census|[rst]+)?", label)
         if not m:
             continue
         year, mark = int(m.group(1)), m.group(2) or ""
         men, women = sheet.cell_value(i, 1), sheet.cell_value(i, 2)
-        if year in rows and mark != "r":
+        if year in rows and "r" not in mark:
             continue  # keep the revised figure where a year appears twice
         source = "Decennial census" if mark == "Census" else "Current Population Survey (March / ASEC)"
-        rows[year] = [year, f"{float(men):.1f}", f"{float(women):.1f}", source, NOTES.get(mark, "")]
+        note = "; ".join(NOTES[c] for c in mark if c in NOTES) if mark != "Census" else ""
+        rows[year] = [year, f"{float(men):.1f}", f"{float(women):.1f}", source, note]
     years = sorted(rows)
     assert years[0] == 1890 and 1947 in rows and len(years) > 85, (years[:3], len(years))
+    # every year from 1947 to the latest must be present (a label the parser missed would leave a gap)
+    assert all(y in rows for y in range(1947, years[-1] + 1)), [y for y in range(1947, years[-1] + 1) if y not in rows]
     with open(ROOT / "data" / "median-age-first-marriage.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["year", "men", "women", "source", "note"])

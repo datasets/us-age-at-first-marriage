@@ -1,7 +1,7 @@
 {
   "name": "us-age-at-first-marriage",
   "title": "Median Age at First Marriage in the US since 1890",
-  "description": "Americans now marry for the first time later than ever recorded: at a median age of 30.5 for men and 28.6 for women in 2026, against 22.5 and 20.1 in 1956, the youngest. The Census Bureau's estimated median age at first marriage by sex since 1890, from the decennial census to 1940 and the Current Population Survey since 1947. Updated annually.",
+  "description": "Americans now marry for the first time later than at almost any time on record: at a median age of 30.5 for men (the high was 30.8 in 2025) and 28.6 for women (equal to the record) in 2026, against 22.5 and 20.1 in 1956, the youngest. The Census Bureau's estimated median age at first marriage by sex since 1890, from the decennial census to 1940 and the Current Population Survey since 1947. Updated annually.",
   "licenses": [
     {
       "name": "US-PD",
@@ -69,7 +69,7 @@
   "views": [
     {
       "name": "ages",
-      "title": "Americans marry later than ever: the median first marriage is at 30.5 for men and 28.6 for women",
+      "title": "Americans marry later than ever, or close to it: median first marriage at 30.5 for men and 28.6 for women",
       "description": "Estimated median age at first marriage in the US by sex, years, 1890 to 2026 (census years to 1940, annual from 1947; US Census Bureau).",
       "resources": [
         "median-age-first-marriage"
