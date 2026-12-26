@@ -70,7 +70,7 @@
     {
       "name": "ages",
       "title": "Americans marry later than ever, or close to it: median first marriage at 30.5 for men and 28.6 for women",
-      "description": "Estimated median age at first marriage in the US by sex, years, 1890 to 2026 (census years to 1940, annual from 1947; US Census Bureau).",
+      "description": "Estimated median age at first marriage in the US by sex, years, since 1890 (census years to 1940, annual from 1947; US Census Bureau).",
       "resources": [
         "median-age-first-marriage"
       ],
